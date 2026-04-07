@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Hub</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  transition: 0.3s;
+}
+
+/* Themes */
+.light {
+  background: #f2f2f2;
+  color: #111;
+}
+
+.dark {
+  background: #111;
+  color: #fff;
+}
+
+/* Header */
+.header {
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Buttons */
+button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.toggle {
+  background: #007bff;
+  color: white;
+}
+
+.vote {
+  background: green;
+  color: white;
+}
+
+.vote:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+/* Cards */
+.card {
+  width: 300px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.1);
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Contact */
+.contact {
+  margin-top: 30px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 90%;
+  }
+}
+</style>
+
+</head>
+
+<body class="light">
+
+<div class="header" id="title">🚀 اختار انت عايز ايه</div>
+
+<div style="text-align:center;">
+  <button class="toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+  <button class="toggle" onclick="toggleLang()">🌍 عربي / English</button>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2 id="wtitle">Website</h2>
+    <p id="wtext">تصميم مواقع وبرمجة</p>
+    <button id="wvbtn" class="vote" onclick="vote('w')">👍 تصويت</button>
+    <p id="wv">0</p>
+  </div>
+
+  <div class="card">
+    <h2 id="gtitle">Game</h2>
+    <p id="gtext">تصميم ألعاب ممتعة</p>
+    <button id="gvbtn" class="vote" onclick="vote('g')">👍 تصويت</button>
+    <p id="gv">0</p>
+  </div>
+
+</div>
+
+<div class="contact">
+
+  <button onclick="showPhone()">📞 Phone</button>
+  <button onclick="showEmail()">📧 Email</button>
+  <button onclick="showPay()">💳 Pay</button>
+
+  <p id="info"></p>
+
+</div>
+
+<script>
+
+let wv = localStorage.getItem("wv") ? Number(localStorage.getItem("wv")) : 0;
+let gv = localStorage.getItem("gv") ? Number(localStorage.getItem("gv")) : 0;
+
+let lang = "ar";
+let dark = localStorage.getItem("theme") === "dark";
+
+/* apply saved theme */
+if(dark){
+  document.body.className = "dark";
+}
+
+document.getElementById("wv").innerText = wv;
+document.getElementById("gv").innerText = gv;
+
+/* check vote lock */
+if(localStorage.getItem("votedW")){
+  document.getElementById("wvbtn").disabled = true;
+}
+if(localStorage.getItem("votedG")){
+  document.getElementById("gvbtn").disabled = true;
+}
+
+function vote(type){
+
+  if(type === "w"){
+    if(localStorage.getItem("votedW")) return;
+
+    wv++;
+    localStorage.setItem("wv", wv);
+    localStorage.setItem("votedW", "1");
+
+    document.getElementById("wv").innerText = wv;
+    document.getElementById("wvbtn").disabled = true;
+  }
+
+  if(type === "g"){
+    if(localStorage.getItem("votedG")) return;
+
+    gv++;
+    localStorage.setItem("gv", gv);
+    localStorage.setItem("votedG", "1");
+
+    document.getElementById("gv").innerText = gv;
+    document.getElementById("gvbtn").disabled = true;
+  }
+}
+
+function toggleTheme(){
+  dark = !dark;
+  document.body.className = dark ? "dark" : "light";
+  localStorage.setItem("theme", dark ? "dark" : "light");
+}
+
+function toggleLang(){
+
+  lang = (lang === "ar") ? "en" : "ar";
+
+  if(lang === "en"){
+    document.getElementById("title").innerText = "Choose what you want";
+    document.getElementById("wtitle").innerText = "Website";
+    document.getElementById("gtitle").innerText = "Game";
+    document.getElementById("wtext").innerText = "Web development";
+    document.getElementById("gtext").innerText = "Game development";
+  } else {
+    document.getElementById("title").innerText = "🚀 اختار انت عايز ايه";
+    document.getElementById("wtitle").innerText = "Website";
+    document.getElementById("gtitle").innerText = "Game";
+    document.getElementById("wtext").innerText = "تصميم مواقع وبرمجة";
+    document.getElementById("gtext").innerText = "تصميم ألعاب ممتعة";
+  }
+}
+
+function showPhone(){
+  document.getElementById("info").innerText = "📞 01032120559";
+}
+
+function showEmail(){
+  document.getElementById("info").innerText = "📧 omar.eslam1620@gmail.com";
+}
+
+function showPay(){
+  document.getElementById("info").innerText = "💳 Instapay / sara.gamal1992@instapay";
+}
+
+</script>
+
+</body>
+</html>
